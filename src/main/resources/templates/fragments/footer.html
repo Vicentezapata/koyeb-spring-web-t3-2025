@@ -1,0 +1,64 @@
+<footer th:fragment="footer" class="mt-5">
+  <div class="container">
+    <div class="row py-4 border-top">
+      <div class="col-12 col-md-4 mb-3">
+        <div class="d-flex align-items-center mb-2">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 2L15 8l6 .5-4.5 4 1.5 6L12 16l-6 2 1.5-6L3 8.5 9 8 12 2z" fill="#0069ff"/>
+          </svg>
+          <div class="ms-2">
+            <div class="brand">PrintManage 3D</div>
+            <small class="text-muted">Gestión de pedidos e impresiones 3D</small>
+          </div>
+        </div>
+        <p class="small text-muted">Simplifica tu flujo de trabajo de impresión 3D: seguimiento de pedidos, cola de impresión y gestión de máquinas en un solo lugar.</p>
+      </div>
+
+      <div class="col-6 col-md-2 mb-3">
+        <h6 class="mb-2">Producto</h6>
+        <ul class="list-unstyled small">
+          <li><a  class="text-decoration-none">Características</a></li>
+          <li><a  class="text-decoration-none">Precios</a></li>
+          <li><a  class="text-decoration-none">Documentación</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-2 mb-3">
+        <h6 class="mb-2">Soporte</h6>
+        <ul class="list-unstyled small">
+          <li><a  class="text-decoration-none">Centro de ayuda</a></li>
+          <li><a  class="text-decoration-none">Contacto</a></li>
+          <li><a  class="text-decoration-none">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="col-12 col-md-4 mb-3">
+        <h6 class="mb-2">Contacto</h6>
+        <address class="small text-muted">
+          <div>PrintManage 3D S.L.</div>
+          <div>soporte@printmanage3d.example</div>
+          <div class="mt-2">Síguenos: 
+            <a href="#" class="text-decoration-none ms-1">Twitter</a> ·
+            <a href="#" class="text-decoration-none ms-1">LinkedIn</a>
+          </div>
+        </address>
+      </div>
+    </div>
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center py-3 border-top small">
+      <div class="text-muted">© <span id="currentYear"></span> PrintManage 3D. Todos los derechos reservados.</div>
+      <div>
+        <a  class="text-decoration-none me-3">Política de privacidad</a>
+        <a  class="text-decoration-none">Términos</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mostrar año actual en el footer
+    (function(){
+      const el = document.getElementById('currentYear');
+      if(el) el.textContent = new Date().getFullYear();
+    })();
+  </script>
+</footer>

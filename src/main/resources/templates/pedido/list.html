@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+  <head th:replace="~{fragments/headers ::headers}"></head>
+  <body>
+    <nav th:replace="~{fragments/navbar ::navbar}"></nav>
+    
+    <main class="container py-5">
+      <section class="glass-card">
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="d-flex align-items-center">
+              <svg class="me-3" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2L15 8l6 .5-4.5 4 1.5 6L12 16l-6 2 1.5-6L3 8.5 9 8 12 2z" fill="#0069ff"/>
+              </svg>
+              <div>
+                <h4 class="mb-0">Gestión de pedidos</h4>
+                <small class="text-muted">Lista de pedidos registrados en el sistema</small>
+              </div>
+            </div>
+            <a class="btn btn-primary" th:href="@{/pedidos/crear}">
+              <svg class="me-1" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+              </svg>
+              Nuevo pedido
+            </a>
+          </div>
+
+          <!-- Filtros / Búsqueda (opcional) -->
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <input type="search" class="form-control glass-input" placeholder="Buscar por producto o cliente..." id="searchInput">
+            </div>
+            <div class="col-md-3">
+              <select class="form-select glass-input" id="filterStatus">
+                <option value="">Todos los estados</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="proceso">En proceso</option>
+                <option value="completado">Completado</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tabla de pedidos -->
+          <div class="table-responsive">
+            <table class="table table-hover glass-table">
+              <thead>
+                <tr>
+                  <th scope="col">#ID</th>
+                  <th scope="col">Producto</th>
+                  <th scope="col">Cliente</th>
+                  <th scope="col">Cantidad</th>
+                  <th scope="col">Fecha creación</th>
+                  <th scope="col">Fecha actualización</th>
+                  <th scope="col" class="text-center">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Iteración Thymeleaf: th:each="pedido : ${pedidos}" -->
+                <tr th:each="p : ${pedidos}">
+                  <td th:text="${p.id}">1</td>
+                  <td th:text="${p.producto}">Engranaje 3D</td>
+                  <td th:text="${p.usuarioId != null ? p.usuarioId.nombre + ' ' + p.usuarioId.apellido : 'Sin cliente'}">Juan Pérez</td>
+                  <td th:text="${p.cantidad}">5</td>
+                  <td th:text="${p.createAt != null} ? ${#dates.format(p.createAt, 'dd/MM/yyyy')} : 'Sin fecha'">10/11/2025</td>
+                  <td th:text="${p.updateAt != null} ? ${#dates.format(p.updateAt, 'dd/MM/yyyy')} : 'Sin fecha'">10/11/2025</td>
+                  <td class="text-center">
+                    <div class="btn-group" role="group">
+                      <a th:href="@{/pedidos/edit/{id}(id=${p.id})}" class="btn btn-sm btn-outline-primary" title="Editar pedido">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                          <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z"/>
+                        </svg>
+                        Editar
+                      </a>
+                      <a th:href="@{/pedidos/delete/{id}(id=${p.id})}" class="btn btn-sm btn-outline-danger" title="Eliminar pedido" 
+                         onclick="return confirm('¿Está seguro de eliminar este pedido?');">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                          <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                          <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                        </svg>
+                        Eliminar
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Fallback si no hay pedidos -->
+                <tr th:if="${#lists.isEmpty(pedidos)}">
+                  <td colspan="6" class="text-center text-muted py-4">
+                    <p class="mb-1">No hay pedidos registrados.</p>
+                    <a th:href="@{/pedidos/crear}">Crear el primer pedido</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Paginación (opcional) -->
+          <nav aria-label="Paginación de pedidos" class="mt-3">
+            <ul class="pagination justify-content-center">
+              <li class="page-item disabled"><a class="page-link glass-input" href="#">Anterior</a></li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link glass-input" href="#">2</a></li>
+              <li class="page-item"><a class="page-link glass-input" href="#">3</a></li>
+              <li class="page-item"><a class="page-link glass-input" href="#">Siguiente</a></li>
+            </ul>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <footer th:replace="~{fragments/footer ::footer}"></footer>
+
+    <style>
+      /* Glassmorphism styles */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+      }
+
+      .glass-input {
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        transition: all 0.3s ease;
+      }
+
+      .glass-input:focus {
+        background: rgba(255, 255, 255, 0.8);
+        border-color: #0069ff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 105, 255, 0.15);
+      }
+
+      .glass-table {
+        background: transparent;
+      }
+
+      .glass-table thead {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(8px);
+      }
+
+      .glass-table tbody tr {
+        background: rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .glass-table tbody tr:hover {
+        background: rgba(255, 255, 255, 0.4);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+      }
+
+      .btn-group .btn {
+        backdrop-filter: blur(6px);
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Filtro básico de búsqueda en cliente (opcional)
+      const searchInput = document.getElementById('searchInput');
+      const table = document.querySelector('.glass-table tbody');
+      
+      if (searchInput && table) {
+        searchInput.addEventListener('input', function() {
+          const filter = this.value.toLowerCase();
+          const rows = table.querySelectorAll('tr');
+          
+          rows.forEach(row => {
+            const text = row.textContent.toLowerCase();
+            row.style.display = text.includes(filter) ? '' : 'none';
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

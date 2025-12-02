@@ -1,0 +1,51 @@
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+	<div class="container">
+		<a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+			<svg class="me-2" width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+				<path d="M12 2L15 8l6 .5-4.5 4 1.5 6L12 16l-6 2 1.5-6L3 8.5 9 8 12 2z" fill="#0069ff"/>
+			</svg>
+			<span class="brand">PrintManage 3D</span>
+		</a>
+
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Alternar navegación">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+
+		<div class="collapse navbar-collapse" id="mainNav">
+			<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+				<li class="nav-item"><a class="nav-link" th:href="@{/orders}">Pedidos</a></li>
+				<li class="nav-item"><a class="nav-link" th:href="@{/prints}">Impresiones</a></li>
+				<li class="nav-item"><a class="nav-link" th:href="@{/machines}">Impresoras</a></li>
+				<li class="nav-item"><a class="nav-link" th:href="@{/help}">Ayuda</a></li>
+			</ul>
+
+			<form class="d-flex me-3" role="search" th:action="@{/search}" method="get">
+				<input class="form-control form-control-sm me-2" type="search" placeholder="Buscar pedidos, impresoras..." aria-label="Buscar" name="q">
+				<button class="btn btn-sm btn-outline-primary" type="submit">Buscar</button>
+			</form>
+
+			<div class="d-flex align-items-center">
+				<!-- Mostrar enlace Entrar si no hay usuario autenticado -->
+				<a  class="btn btn-sm btn-outline-primary me-2" th:href="@{/login}">Entrar</a>
+
+				<!-- Mostrar menú de usuario si hay sesión -->
+				<div  class="dropdown">
+					<a class="d-flex align-items-center text-decoration-none dropdown-toggle" href="#" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
+						<span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center me-2" style="width:32px;height:32px;font-weight:600;">P</span>
+						<small >Usuario</small>
+					</a>
+					<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+						<li><a class="dropdown-item" th:href="@{/profile}">Perfil</a></li>
+						<li><a class="dropdown-item" th:href="@{/settings}">Ajustes</a></li>
+						<li><hr class="dropdown-divider"></li>
+						<li>
+							<form th:action="@{/logout}" method="post" class="m-0">
+								<button type="submit" class="dropdown-item">Cerrar sesión</button>
+							</form>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>

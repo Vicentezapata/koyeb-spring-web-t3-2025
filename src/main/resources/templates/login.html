@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+    <head th:replace="~{fragments/headers ::headers}"></head>
+    <body>
+        <nav th:replace="~{fragments/navbar ::navbar}"></nav>
+        <main class="container">
+            <section class="card card-login p-3">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <svg class="me-2" width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M12 2L15 8l6 .5-4.5 4 1.5 6L12 16l-6 2 1.5-6L3 8.5 9 8 12 2z" fill="#0069ff"/>
+                        </svg>
+                        <div>
+                            <div class="brand">PrintManage 3D</div>
+                            <small class="text-muted">Gestión de pedidos e impresiones 3D</small>
+                        </div>
+                    </div>
+
+                    <h5 class="mb-3">Inicia sesión</h5>
+
+                    <form id="loginForm" th:action="@{/login}" method="post" novalidate>
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Correo electrónico</label>
+                            <input type="email" class="form-control" id="username" name="username" placeholder="tucorreo@ejemplo.com" required aria-describedby="usernameHelp" autofocus>
+                            <div id="usernameHelp" class="form-text form-help">Usa el correo con el que te registraste.</div>
+                            <div class="invalid-feedback">Introduce un correo válido.</div>
+                        </div>
+
+                        <div class="mb-3 position-relative">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="password" name="password" placeholder="●●●●●●●" required aria-describedby="passwordHelp">
+                                <button class="btn btn-outline-secondary" type="button" id="togglePassword" aria-label="Mostrar contraseña" title="Mostrar contraseña">👁️</button>
+                            </div>
+                            <div id="passwordHelp" class="form-text form-help">Mínimo 8 caracteres. No compartas tu contraseña.</div>
+                            <div class="invalid-feedback">La contraseña es obligatoria (mín. 8 caracteres).</div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="true" id="remember" name="remember-me">
+                                <label class="form-check-label" for="remember">Recuérdame</label>
+                            </div>
+                            <div><a href="/forgot-password" class="small">¿Olvidaste tu contraseña?</a></div>
+                        </div>
+
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary">Entrar</button>
+                        </div>
+
+                        <div class="d-flex gap-2 mb-3">
+                            <button type="button" class="btn btn-outline-secondary social-btn" disabled aria-disabled="true">Google</button>
+                            <button type="button" class="btn btn-outline-secondary social-btn" disabled aria-disabled="true">GitHub</button>
+                        </div>
+
+                        <div class="text-center text-muted small">¿No tienes cuenta? <a href="/register">Crear cuenta</a></div>
+                    </form>
+                </div>
+            </section>
+        </main>
+        <footer th:replace="~{fragments/footer ::footer}"></footer>
+    <!-- Bootstrap JS y dependencias -->
+    <!-- Se elimina 'integrity' y 'crossorigin' porque el digest era inválido en el CDN; si prefieres SRI, reemplaza por el hash correcto o sirve localmente -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Mejoras de accesibilidad y validación cliente
+        (function(){
+            const form = document.getElementById('loginForm');
+            const password = document.getElementById('password');
+            const toggle = document.getElementById('togglePassword');
+
+            toggle.addEventListener('click', function(){
+                const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+                password.setAttribute('type', type);
+                this.setAttribute('aria-pressed', type === 'text');
+                this.title = type === 'text' ? 'Ocultar contraseña' : 'Mostrar contraseña';
+            });
+
+            form.addEventListener('submit', function(e){
+                // validación HTML5 básica + longitud mínima de contraseña
+                if(!form.checkValidity() || password.value.length < 8){
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if(password.value.length < 8){ password.classList.add('is-invalid'); }
+                    form.classList.add('was-validated');
+                    return false;
+                }
+            }, false);
+        })();
+    </script>
+    </body>
+</html>
